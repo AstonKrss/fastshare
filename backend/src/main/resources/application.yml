@@ -1,0 +1,72 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    multipart:
+      max-file-size: 10GB  # 最大单文件大小
+      max-request-size: 10GB  # 最大请求大小
+      enabled: true
+
+# Spring 配置
+spring:
+  application:
+    name: fastshare
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/fastshare?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: 123456
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 10000ms
+  # 文件存储配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10GB
+      max-request-size: 10GB
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.fastshare.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: is_deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 项目自定义配置
+fastshare:
+  # 文件存储路径
+  file:
+    storage-path: ./upload/
+    max-size: 10737418240  # 10GB
+    allowed-types: jpg,jpeg,png,gif,mp4,mp3,pdf,doc,docx,xls,xlsx,zip,rar,7z,tar,gz
+  # cpolar配置
+  cpolar:
+    enabled: true
+    auth-token: your_cpolar_auth_token
+    port: ${server.port}
+    region: cn  # 中国区
+  # 安全配置
+  security:
+    jwt-secret: fastshare_secret_key_2024
+    jwt-expire: 86400000  # 24小时
+    max-login-fail: 5  # 最大登录失败次数
+    lock-time: 1800000  # 锁定30分钟
+  # 日志配置
+  log:
+    keep-days: 30  # 日志保留天数
+    enabled: true

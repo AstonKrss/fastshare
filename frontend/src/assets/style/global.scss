@@ -1,0 +1,143 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #303133;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 黑客风格日志面板 */
+.log-panel {
+  background-color: #0a0e27;
+  color: #00ff00;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 16px;
+  border-radius: 4px;
+  height: 500px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.log-entry {
+  margin-bottom: 8px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.log-time {
+  color: #00ffff;
+  margin-right: 8px;
+}
+
+.log-ip {
+  color: #ff6b6b;
+  margin-right: 8px;
+}
+
+.log-location {
+  color: #ffd93d;
+  margin-right: 8px;
+}
+
+.log-type {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.log-type-UPLOAD {
+  color: #4ecdc4;
+}
+
+.log-type-DOWNLOAD {
+  color: #95e1d3;
+}
+
+.log-type-LOGIN {
+  color: #f38181;
+}
+
+.log-type-DELETE_FILE {
+  color: #ff847c;
+}
+
+.log-success {
+  color: #00ff00;
+}
+
+.log-failed {
+  color: #ff0000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 工具类 */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* 卡片通用样式 */
+.card-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
